@@ -1,20 +1,26 @@
-# مشروع الكهرومغناطيسية التعليمي
+# Electromagnetic Fields - MATLAB Simulations
 
-محاكاة MATLAB ومرئيات لمفاهيم نظرية المجالات الكهرومغناطيسية.
+MATLAB simulations and visualizations for electromagnetic field theory concepts, including electric field displacement, divergence/curl of vector fields, and permittivity tensors in various dielectric media.
 
-## المحتويات
-- **ملفات MATLAB**:
-  - `EMp.m` - تمثيل المجال الكهربائي والإزاحة الكهربائية في وسائط مختلفة
-  - `Homework.m` - أمثلة الـ Divergence و Curl للمتجهات
-  - `Linear.m` - العازل الخطي المتناحي (Linear Isotropic Dielectric)
-  - `nonhomogenuse.m` - العازل غير المتجانس (Non-homogeneous Dielectric)
-  - `nonisotropic.m` - العازل غير المتناحي (Anisotropic Dielectric)
-  - `test.m` - موتر السماحية المعتمد على الموقع
-- **عروض تقديمية**: `Em.pptx`، `Electric Potential Poster.ppt`
-- **تقرير الواجب**: HTML مع صور مخرجات MATLAB
-- **التقرير النهائي**: `تقرير المجالات.docx`
-- **أبحاث مرجعية**: أوراق بحثية عن العوازل
+## Contents
 
-## المتطلبات
-- MATLAB (R2021a أو أحدث)
-- صناديق الأدوات: Symbolic Math, Curve Fitting
+### MATLAB Scripts
+| File | Description |
+|------|-------------|
+| `EMp.m` | Electric field & displacement visualization in linear, homogeneous, non-homogeneous, and anisotropic media |
+| `Homework.m` | Divergence and curl of vector fields with quiver/surface plots |
+| `Linear.m` | Linear isotropic dielectric - E and D field visualization |
+| `nonhomogenuse.m` | Non-homogeneous dielectric with position-dependent permittivity |
+| `nonisotropic.m` | Anisotropic dielectric with full permittivity tensor |
+| `test.m` | Position-dependent permittivity tensor visualization |
+
+### Other Files
+- `Em.pptx` - Presentation on electromagnetic field theory
+- `Electric Potential Poster.ppt` - Electric potential poster
+- `html/` - MATLAB published homework report with output images
+- `تقرير المجالات.docx` - Project report (Arabic)
+- Reference papers on dielectrics and electromagnetic compatibility
+
+## Requirements
+- MATLAB R2021a or later
+- Toolboxes: Symbolic Math, Curve Fitting
