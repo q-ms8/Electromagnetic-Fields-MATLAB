@@ -1,0 +1,65 @@
+clear all;
+close all;
+clc;
+
+% Define grid for electric field visualization
+[x, y, z] = meshgrid(-10:2:10, -10:2:10, -10:2:10);
+
+% Electric field vector components
+Ex = x;
+Ey = y;
+Ez = -z;
+
+% Permittivity tensor
+epsilon = diag([2, 1.5, 1]); % Different permittivity values along x, y, z axes
+
+% Calculate electric displacement vector D
+Dx = epsilon(1,1)*Ex;
+Dy = epsilon(2,2)*Ey;
+Dz = epsilon(3,3)*Ez;
+
+% Normalize electric field vector
+E_mag = sqrt(Ex.^2 + Ey.^2 + Ez.^2);
+Ex = Ex ./ E_mag;
+Ey = Ey ./ E_mag;
+Ez = Ez ./ E_mag;
+
+% Normalize electric displacement vector
+D_mag = sqrt(Dx.^2 + Dy.^2 + Dz.^2);
+Dx = Dx ./ D_mag;
+Dy = Dy ./ D_mag;
+Dz = Dz ./ D_mag;
+
+% Create subplots
+subplot(3,3,1:3);
+quiver3(x, y, z, Ex, Ey, Ez, 'g', 'LineWidth', 1.5);
+xlabel('X');
+ylabel('Y');
+zlabel('Z');
+title('Electric Field (E)');
+grid on;
+axis equal;
+
+subplot(3,3,4:6);
+quiver3(0, 0, 0, epsilon(1,1), epsilon(2,2), epsilon(3,3), 'b', 'LineWidth', 1.5);
+xlabel('X');
+ylabel('Y');
+zlabel('Z');
+title('Permittivity (\epsilon)');
+grid on;
+axis equal;
+
+subplot(3,3,7:9);
+quiver3(x, y, z, Dx, Dy, Dz, 'r', 'LineWidth', 1.5);
+xlabel('X');
+ylabel('Y');
+zlabel('Z');
+title('Electric Displacement (D)');
+grid on;
+axis equal;
+
+% Adjust figure properties
+fig = gcf;
+fig.Position(3:4) = [1200, 400]; % Adjust figure size
+
+% Show plot

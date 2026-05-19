@@ -1,0 +1,233 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Homework</title><meta name="generator" content="MATLAB 9.10"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2024-06-07"><meta name="DC.source" content="Homework.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h2>Contents</h2><div><ul><li><a href="#2">the example</a></li><li><a href="#3">the vector A1</a></li><li><a href="#4">The divergance of the first vector</a></li><li><a href="#5">The curl of the first vector</a></li><li><a href="#6">the vector A2</a></li><li><a href="#7">The divergance of the second vector</a></li><li><a href="#8">The curl of the second vector</a></li></ul></div><pre class="codeinput"><span class="comment">%%CLEARING</span>
+clear <span class="string">all</span>;
+close <span class="string">all</span>;
+clc;
+</pre><h2 id="2">the example</h2><p>[x,y]=meshgrid(-3*pi/2:0.5:3*pi/2); X=-cos(x); Y=sin(y); quiver(x,y,X,Y) div=divergence(x,y,X,Y); surf(x,y,div);</p><h2 id="3">the vector A1</h2><pre class="codeinput">[x,y]=meshgrid(-3*pi/2:0.5:3*pi/2);
+X1=sin(4*y);
+Y1=2*cos(3*x);
+
+figure
+subplot(2, 2, 1:2)
+quiver(x,y,X1,Y1)
+xlabel(<span class="string">'X'</span>);
+ylabel(<span class="string">'Y'</span>);
+title(<span class="string">'The First Vector ( A1 = sin(4y)ax + 2cos(3x)ay )'</span>);
+grid <span class="string">on</span>;
+</pre><img vspace="5" hspace="5" src="Homework_01.png" alt=""> <h2 id="4">The divergance of the first vector</h2><pre class="codeinput">subplot(2, 2, 3)
+div1=divergence(x,y,X1,Y1);
+surf(x,y,div1);
+xlabel(<span class="string">'X'</span>);
+ylabel(<span class="string">'Y'</span>);
+zlabel(<span class="string">'Z'</span>);
+title(<span class="string">'The Divergance of The Vector'</span>);
+grid <span class="string">on</span>;
+axis <span class="string">equal</span>;
+</pre><img vspace="5" hspace="5" src="Homework_02.png" alt=""> <h2 id="5">The curl of the first vector</h2><pre class="codeinput">subplot(2, 2, 4)
+cu1= curl(x,y,X1,Y1);
+surf(x,y,cu1);
+xlabel(<span class="string">'X'</span>);
+ylabel(<span class="string">'Y'</span>);
+zlabel(<span class="string">'Z'</span>);
+title(<span class="string">'The Curl Of the Vector'</span>);
+grid <span class="string">on</span>;
+axis <span class="string">equal</span>;
+</pre><img vspace="5" hspace="5" src="Homework_03.png" alt=""> <h2 id="6">the vector A2</h2><pre class="codeinput">[x,y]=meshgrid(-3*pi/2:0.5:3*pi/2);
+X2 = -x^2;
+Y2 = x*y;
+
+figure
+subplot(2, 2, 1:2)
+
+quiver(x,y,X2,Y2)
+xlabel(<span class="string">'X'</span>);
+ylabel(<span class="string">'Y'</span>);
+title(<span class="string">'The Second Vector (A2 = -x^2 ax + xy ay)'</span>);
+grid <span class="string">on</span>;
+</pre><img vspace="5" hspace="5" src="Homework_04.png" alt=""> <h2 id="7">The divergance of the second vector</h2><pre class="codeinput">subplot(2, 2, 3)
+div2=divergence(x,y,X2,Y2);
+surf(x,y,div2);
+xlabel(<span class="string">'X'</span>);
+ylabel(<span class="string">'Y'</span>);
+zlabel(<span class="string">'Z'</span>);
+title(<span class="string">'The Divergance of The Vector'</span>);
+grid <span class="string">on</span>;
+axis <span class="string">equal</span>;
+</pre><img vspace="5" hspace="5" src="Homework_05.png" alt=""> <h2 id="8">The curl of the second vector</h2><pre class="codeinput">subplot(2, 2, 4)
+cu = curl(x,y,X2,Y2);
+surf(x,y,cu);
+xlabel(<span class="string">'X'</span>);
+ylabel(<span class="string">'Y'</span>);
+zlabel(<span class="string">'Z'</span>);
+title(<span class="string">'The Curl Of the Vector'</span>);
+grid <span class="string">on</span>;
+axis <span class="string">equal</span>;
+</pre><img vspace="5" hspace="5" src="Homework_06.png" alt=""> <p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2021a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%%CLEARING
+clear all;
+close all;
+clc;
+
+
+%% the example 
+% [x,y]=meshgrid(-3*pi/2:0.5:3*pi/2); 
+% X=-cos(x); 
+% Y=sin(y); 
+% quiver(x,y,X,Y)
+% div=divergence(x,y,X,Y); 
+% surf(x,y,div); 
+
+
+%% the vector A1
+
+
+[x,y]=meshgrid(-3*pi/2:0.5:3*pi/2); 
+X1=sin(4*y); 
+Y1=2*cos(3*x); 
+
+figure
+subplot(2, 2, 1:2)
+quiver(x,y,X1,Y1)
+xlabel('X');
+ylabel('Y');
+title('The First Vector ( A1 = sin(4y)ax + 2cos(3x)ay )');
+grid on;
+
+
+%% The divergance of the first vector 
+subplot(2, 2, 3)
+div1=divergence(x,y,X1,Y1); 
+surf(x,y,div1); 
+xlabel('X');
+ylabel('Y');
+zlabel('Z');
+title('The Divergance of The Vector');
+grid on;
+axis equal;
+
+
+%% The curl of the first vector 
+subplot(2, 2, 4)
+cu1= curl(x,y,X1,Y1);
+surf(x,y,cu1); 
+xlabel('X');
+ylabel('Y');
+zlabel('Z');
+title('The Curl Of the Vector');
+grid on;
+axis equal;
+
+
+%% the vector A2
+
+
+[x,y]=meshgrid(-3*pi/2:0.5:3*pi/2); 
+X2 = -x^2; 
+Y2 = x*y; 
+
+figure
+subplot(2, 2, 1:2)
+
+quiver(x,y,X2,Y2)
+xlabel('X');
+ylabel('Y');
+title('The Second Vector (A2 = -x^2 ax + xy ay)');
+grid on;
+
+%% The divergance of the second vector 
+subplot(2, 2, 3)
+div2=divergence(x,y,X2,Y2); 
+surf(x,y,div2); 
+xlabel('X');
+ylabel('Y');
+zlabel('Z');
+title('The Divergance of The Vector');
+grid on;
+axis equal;
+
+
+%% The curl of the second vector 
+subplot(2, 2, 4)
+cu = curl(x,y,X2,Y2);
+surf(x,y,cu); 
+xlabel('X');
+ylabel('Y');
+zlabel('Z');
+title('The Curl Of the Vector');
+grid on;
+axis equal;
+
+
+
+
+##### SOURCE END #####
+--></body></html>
